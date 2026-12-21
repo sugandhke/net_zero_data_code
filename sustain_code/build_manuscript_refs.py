@@ -1,14 +1,14 @@
 """
-build_sd_refs.py — build APA-6th references (author-date) and the in-text
-citation map for the Sustainable Development submission, from verified Crossref
+build_manuscript_refs.py — build APA-6th references (author-date) and the in-text
+citation map for the manuscript, from verified Crossref
 metadata (authors, journal, volume, pages, DOI) plus manuscript titles.
 Two Crossref mismatches (#21 GCB, #32 Copeland&Taylor) overridden manually.
 Non-article refs (17,20,22,23,24) hand-formatted.
-Writes sustainable_submission/_refs.json and prints for verification.
+Writes manuscript_build/_refs.json and prints for verification.
 """
 import json, re
 
-CR = json.load(open("sustainable_submission/_crossref.json"))
+CR = json.load(open("manuscript_build/_crossref.json"))
 
 # ---- manual overrides for the two Crossref mismatches ----
 CR["21"] = {"DOI":"10.5194/essd-15-5301-2023",
@@ -140,7 +140,7 @@ reflist = [records[n]["apa"] for n in order]
 json.dump({"records":records,"reflist":reflist,
            "intext":{str(n):records[n]["intext"] for n in records},
            "sortkey":{str(n):records[n]["sortkey"] for n in records}},
-          open("sustainable_submission/_refs.json","w"),indent=1,ensure_ascii=False)
+          open("manuscript_build/_refs.json","w"),indent=1,ensure_ascii=False)
 
 print("=== APA REFERENCE LIST (alphabetical, %d entries) ===\n" % len(reflist))
 for r in reflist: print(r+"\n")

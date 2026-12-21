@@ -1,4 +1,4 @@
-# Data bundle — *Sustainable Development* submission
+# Data bundle
 
 Inputs and results used by the scripts in `../sustain_code/`.
 

@@ -1,4 +1,4 @@
-"""fix_four_issues.py — fix the four flagged issues in both SD copies:
+"""fix_four_issues.py — fix the four flagged issues in both copies:
  A. normalise stray fonts (Caudex/Gungsuh/Cardo) -> Times New Roman
  B. Figure 3 caption: move the title runs before the description (fixes glue/order)
  C. Table 8 (robustness): remove the prose 'Reading' interpretation column
@@ -77,8 +77,8 @@ def fix_headings(body):
             done+=1
     return done
 
-for path in ["sustainable_submission/1_Main_Text_revised_clean.docx",
-             "sustainable_submission/1_Main_Text_revised_highlighted.docx"]:
+for path in ["manuscript_build/1_Main_Text_revised_clean.docx",
+             "manuscript_build/1_Main_Text_revised_highlighted.docx"]:
     d=docx.Document(path); body=d.element.body
     a=norm_fonts(body); b=fix_caption(body); c=remove_reading_col(body); e=fix_headings(body)
     d.save(path)

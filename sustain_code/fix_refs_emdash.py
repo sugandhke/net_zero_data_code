@@ -97,8 +97,8 @@ def para_replace(par_el, old, new, highlight):
     for k,nr in enumerate(newruns): par_el.insert(insert_at+k,nr)
     return True
 
-for path,do_hl in [("sustainable_submission/1_Main_Text_revised_clean.docx",False),
-                   ("sustainable_submission/1_Main_Text_revised_highlighted.docx",True)]:
+for path,do_hl in [("manuscript_build/1_Main_Text_revised_clean.docx",False),
+                   ("manuscript_build/1_Main_Text_revised_highlighted.docx",True)]:
     d=docx.Document(path)
     body=d.element.body
     # 1) em dashes across all <w:t>

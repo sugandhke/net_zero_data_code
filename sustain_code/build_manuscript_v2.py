@@ -1,5 +1,5 @@
 """
-build_sd_v2.py — apply to 1_Main_Text_revised.docx:
+build_manuscript_v2.py — apply to 1_Main_Text_revised.docx:
   (1) renumber figures & tables to physical/appearance order (study design = Fig 1)
   (2) insert 20 new, Crossref-verified references as in-text citations at relevant points
   (3) merge them into the APA reference list, re-sorted alphabetically
@@ -10,11 +10,11 @@ import docx
 from docx.enum.text import WD_COLOR_INDEX
 from docx.oxml.ns import qn
 
-SRC="sustainable_submission/1_Main_Text_revised.docx"
-HL ="sustainable_submission/1_Main_Text_revised_highlighted.docx"
-CLEAN="sustainable_submission/1_Main_Text_revised_clean.docx"
+SRC="manuscript_build/1_Main_Text_revised.docx"
+HL ="manuscript_build/1_Main_Text_revised_highlighted.docx"
+CLEAN="manuscript_build/1_Main_Text_revised_clean.docx"
 
-newrefs=json.load(open("sustainable_submission/_build/_newrefs.json"))
+newrefs=json.load(open("manuscript_build/_build/_newrefs.json"))
 # fix Sognnæs spelling to match in-text
 newrefs["sognnaes21"]["apa"]=newrefs["sognnaes21"]["apa"].replace("Sognnaes, I.","Sognnæs, I.")
 

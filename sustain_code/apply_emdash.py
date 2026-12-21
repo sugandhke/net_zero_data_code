@@ -1,4 +1,4 @@
-"""apply_emdash.py — remove em dashes (U+2014) from the SD main-text copies.
+"""apply_emdash.py — remove em dashes (U+2014) from the main-text copies.
 Prose: short same-sentence asides '— X —' -> '(X)'; all other em dashes -> comma.
 Tables: standalone placeholder '—' -> 'n/a'. En dashes (ranges) are untouched.
 Runs are edited in place so subscripts/formatting/highlights survive.
@@ -19,8 +19,8 @@ def transform(t):
     t=re.sub(r"\s+,", ",", t)
     return t
 
-for path in ["sustainable_submission/1_Main_Text_revised_highlighted.docx",
-             "sustainable_submission/1_Main_Text_revised_clean.docx"]:
+for path in ["manuscript_build/1_Main_Text_revised_highlighted.docx",
+             "manuscript_build/1_Main_Text_revised_clean.docx"]:
     d=docx.Document(path)
     for p in d.paragraphs:
         for r in p.runs:

@@ -1,6 +1,6 @@
 """
-build_sd_main.py — produce the anonymised Main Text file for Sustainable
-Development from NetZero_Manuscript_NCC_v32.docx:
+build_manuscript_main.py — produce the anonymised main text file from
+the source manuscript:
   * numbered/superscript citations -> APA (Author, Year); multi-cites alphabetised
   * numbered reference list -> APA 6th, alphabetical
   * headings: Main -> Introduction; Methods -> Materials and Methods
@@ -9,19 +9,19 @@ Development from NetZero_Manuscript_NCC_v32.docx:
   * Abstract cut to <=150 words (no citations); Keywords + Practitioner Points added
   * captions relabelled Fig.->Figure and "N |"->"N."; in-text "Fig."->"Figure"
   * AI-use / reproducibility statement added to Materials and Methods
-Writes sustainable_submission/1_Main_Text.docx
+Writes manuscript_build/1_Main_Text.docx
 """
 import json, re, copy
 import docx
 from docx.shared import Pt
 from docx.oxml.ns import qn
 
-R = json.load(open("sustainable_submission/_refs.json"))
+R = json.load(open("manuscript_build/_refs.json"))
 INTEXT = {int(k):tuple(v) if isinstance(v,list) else v for k,v in R["intext"].items()}
 SORT   = {int(k):v for k,v in R["sortkey"].items()}
 REFLIST = R["reflist"]
 
-d = docx.Document("NetZero_Manuscript_NCC_v32.docx")
+d = docx.Document("NetZero_Manuscript_v32.docx")
 
 # ---------- 1. citation replacement (superscript numbers -> APA parenthetical) ----------
 def cite_text(token):
@@ -244,7 +244,7 @@ for ref in REFLIST:
     p.add_run(ref)
     anchor.addnext(p._p); anchor=p._p
 
-# ---------- 10. promote/retitle end statements to Wiley house style ----------
+# ---------- 10. promote/retitle end statements to journal house style ----------
 RENAME={"Data availability":"Data Availability Statement","Competing interests":"Conflict of Interest"}
 for p in d.paragraphs:
     t=p.text.strip()
@@ -252,6 +252,6 @@ for p in d.paragraphs:
         p.style=d.styles['Heading 1']
         set_para_text(p, RENAME[t])
 
-d.save("sustainable_submission/1_Main_Text.docx")
-print("saved sustainable_submission/1_Main_Text.docx")
+d.save("manuscript_build/1_Main_Text.docx")
+print("saved manuscript_build/1_Main_Text.docx")
 print("abstract words:", len(ABSTRACT.split()))

@@ -1,4 +1,4 @@
-# Reproducibility bundle — *Sustainable Development* submission
+# Reproducibility bundle
 
 This folder holds the code that produces every number, table and figure in the
 submission. Run everything from the **project root** with the project venv
@@ -31,7 +31,7 @@ submission. Run everything from the **project root** with the project venv
 - All analysis is seeded (`np.random.seed`), so re-runs are deterministic.
 - Figures 2–8 are drawn directly from the `tables/*.csv` result files; Figure 1
   (study design) is a hand-built schematic, not script-generated.
-- The `build_sd_*.py`, `apply_emdash.py`, `fix_refs_emdash.py`,
+- The `build_manuscript_*.py`, `apply_emdash.py`, `fix_refs_emdash.py`,
   `fix_four_issues.py`, `fix_citation_superscripts.py` scripts assemble/format
   the submission `.docx` (APA refs, renumbering, em-dash removal, formatting fixes).
 - Manuscript figure ↔ script output map:

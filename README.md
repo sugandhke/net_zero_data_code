@@ -23,7 +23,7 @@ net_zero_data_code/
     │   extended_robustness*.py, robustness_ghg.py, rq3_and_appendix.py, build_table_inputs.py
     │                          analysis (estimators, heterogeneity, robustness, air quality)
     ├── gen_notitle_*.py       figures
-    ├── build_sd_*.py, fix_*.py, apply_emdash.py
+    ├── build_manuscript_*.py, fix_*.py, apply_emdash.py
     │                          manuscript-assembly helpers (not needed to reproduce results)
     └── README.md              run order
 ```
