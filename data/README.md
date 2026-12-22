@@ -1,6 +1,6 @@
 # Data bundle
 
-Inputs and results used by the scripts in `../sustain_code/`.
+Inputs and results used by the scripts in `../code/`.
 
 - `analysis_panel.csv` — the harmonised country-year panel (209 countries,
   2012–2024) that all analysis scripts read. This is the single analysis input.

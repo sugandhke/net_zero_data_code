@@ -12,12 +12,12 @@ The repository contains the harmonised country-year panel that links each countr
 ```
 net_zero_data_code/
 ├── README.md                  this file
-├── sustain_data/
+├── data/
 │   ├── analysis_panel.csv     harmonised country-year panel (the single analysis input)
 │   ├── tables/                result files behind Tables 2–10 and Figures 2–8
 │   ├── geo/                   Natural Earth country boundaries (adoption map)
 │   └── README.md              map of result files to manuscript tables and figures
-└── sustain_code/
+└── code/
     ├── 01_build_panel.py      builds the panel from the raw sources
     ├── main_ghg_analysis_v2.py, subgroup_ghg.py, regional_ghg.py, energy_mechanism.py,
     │   extended_robustness*.py, robustness_ghg.py, rq3_and_appendix.py, build_table_inputs.py
@@ -28,7 +28,7 @@ net_zero_data_code/
     └── README.md              run order
 ```
 
-## The dataset: `sustain_data/analysis_panel.csv`
+## The dataset: `data/analysis_panel.csv`
 
 - **Unit:** country-year. One row per country (ISO 3166-1 alpha-3 code) and calendar year.
 - **Coverage:** 218 countries and territories, 2000–2024, with 5,450 rows and 96 variables. The article's estimation sample is 2012–2024, restricted for each outcome to the largest balanced sub-panel (209 country units, 2,717 country-years for the headline outcome).
@@ -52,9 +52,9 @@ Treatment timing (`first_treat`) is the first calendar year in which an explicit
 
 Requirements: Python 3.13 with pandas, numpy, matplotlib, pyfixest, csdid (Callaway–Sant'Anna estimator), honestdid (Rambachan–Roth sensitivity), geopandas and pycountry-convert. The manuscript-assembly helpers additionally use python-docx.
 
-1. **(Optional)** Rebuild the panel from the raw sources with `sustain_code/01_build_panel.py`. The raw downloads are not redistributed here; obtain them from the sources below.
-2. **Run the analysis** from the repository root in the order given in [`sustain_code/README.md`](sustain_code/README.md), starting from the provided `sustain_data/analysis_panel.csv`.
-3. **Check the outputs.** Results are written as CSV/JSON tables. [`sustain_data/README.md`](sustain_data/README.md) maps each file to the corresponding table or figure.
+1. **(Optional)** Rebuild the panel from the raw sources with `code/01_build_panel.py`. The raw downloads are not redistributed here; obtain them from the sources below.
+2. **Run the analysis** from the repository root in the order given in [`code/README.md`](code/README.md), starting from the provided `data/analysis_panel.csv`.
+3. **Check the outputs.** Results are written as CSV/JSON tables. [`data/README.md`](data/README.md) maps each file to the corresponding table or figure.
 
 All stochastic steps (bootstrap, permutation tests) are seeded, so re-runs are deterministic. Figure 1 (study design) is a hand-drawn schematic and is not script-generated.
 
